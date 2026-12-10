@@ -1,0 +1,56 @@
+---
+// C-010: equipment and implant systems named on the clinic site; prices from the price list.
+const n = (v: string) => v.replace(/(\d) (\d{3})/g, "$1\u202F$2").replace(/ грн/g, "\u00A0грн");
+const items = [
+  { name: "Мікроскоп", text: "Ендодонтія: лікування каналів під мікроскопом. 1 канал від 950 грн." },
+  { name: "Philips Zoom", text: "Відбілювання до 8 тонів за шкалою VITA. 2 щелепи, 4 500 грн." },
+  { name: "Vector", text: "Vector-терапія в пародонтології. Закритий кюретаж, 2 щелепи, 4 500 грн." },
+  { name: "Air Flow", text: "Апарат для професійного чищення зубів." },
+  { name: "Імпланти", text: "Три системи на вибір: Helix Bauer's 15 200 грн, AnyRidge 28 200 грн, Straumann 51 300 грн." },
+];
+---
+<section id="tech" class="section tech" aria-labelledby="tech-title">
+  <div class="container tech__grid">
+    <figure class="tech__photo" data-rec="R-107,R-203">
+      <picture>
+        <source type="image/webp" srcset="/img/microscope-560.webp 560w, /img/microscope-800.webp 800w" sizes="(min-width: 1024px) 40vw, 100vw" />
+        <img src="/img/microscope-800.webp" width="800" height="572" alt="Лікар працює з мікроскопом у кабінеті клініки" loading="lazy" decoding="async" />
+      </picture>
+      <figcaption>Кабінет клініки, лікування під мікроскопом</figcaption>
+    </figure>
+
+    <div class="tech__body">
+      <h2 id="tech-title" class="section__title">Обладнання і матеріали</h2>
+      <ul class="tech__list">
+        {items.map((i) => (
+          <li class="tech__item">
+            <h3 class="tech__name">{i.name}</h3>
+            <p class="tech__text">{n(i.text)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech { background: var(--color-band); color: var(--color-on-band); }
+  .tech :global(:focus-visible) { outline-color: var(--color-brand-on-band); }
+  .tech__grid { display: grid; gap: 40px; }
+  .tech__photo { margin: 0; }
+  .tech__photo img { width: 100%; aspect-ratio: 7 / 5; object-fit: cover; border-radius: var(--radius); }
+  .tech__photo figcaption { margin-top: 12px; font-size: var(--fs-14); color: var(--color-on-band); opacity: .8; }
+  .tech__list { margin-top: 32px; border-top: 1px solid var(--color-line-on-band); }
+  .tech__item { display: grid; gap: 8px; padding: 20px 0; border-bottom: 1px solid var(--color-line-on-band); }
+  .tech__name { font-size: var(--fs-28); font-weight: 500; color: var(--color-brand-on-band); line-height: 1.1; }
+  .tech__text { max-width: 34rem; font-size: 1.125rem; line-height: 1.5; }
+
+  @media (min-width: 1024px) {
+    .tech__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .tech__photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 32px); }
+    .tech__body { grid-column: 7 / span 6; }
+    .tech__item { gap: 8px; padding: 28px 0 24px; }
+    .tech__name { font-size: clamp(1.75rem, 1rem + 1.3vw, 2.25rem); }
+    .tech__text { font-size: var(--fs-20); }
+  }
+</style>

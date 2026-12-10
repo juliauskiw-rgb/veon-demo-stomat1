@@ -1,0 +1,116 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, hoursShort, directions, pos, uah, rangeOf } from "../data/clinic";
+const all = [...new Set(directions.flatMap((d) => d.items.flatMap((i) => (i.max ? [i.min, i.max] : [i.min]))))].sort((a, b) => a - b);
+const lo = all[0];
+const hi = all[all.length - 1];
+---
+<section id="hero" class="hero" aria-labelledby="hero-title" data-rec="R-204,M-R002">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title" data-rec="R-102">Стоматологія у Львові для дорослих і дітей <span class="hero__where">на <span class="nowrap">Щирецькій, 36</span></span></h1>
+      <p class="hero__lede">Сім напрямів лікування, від професійної гігієни за 1&#8239;300&nbsp;грн до імплантації, і відкритий прайс у&nbsp;гривнях.</p>
+    </div>
+
+    <aside class="panel" aria-label="Запис на прийом">
+      <div class="panel__time">
+        <p class="panel__status" data-open-status aria-live="polite">Графік роботи</p>
+        <p class="panel__hours">{hoursShort}</p>
+      </div>
+      <a class="btn btn--call btn--block panel__call" href={clinic.phoneHref} data-rec="S-R010">
+        <Icon name="phone" />
+        <span class="panel__call-text"><span>Зателефонувати</span><span class="panel__call-num tnum">{clinic.phone}</span></span>
+      </a>
+      <p class="panel__addr">
+        <Icon name="pin" />
+        <span>{clinic.street}, <span class="nowrap">{clinic.landmark}</span></span>
+      </p>
+      <a class="panel__rating" href={clinic.map} target="_blank" rel="noopener" data-rec="R-001,S-R008">
+        <Icon name="star" class="panel__star" />
+        <span><strong class="tnum">{clinic.rating.value}</strong> з {clinic.rating.of}</span>
+        <span class="panel__rating-count">{clinic.rating.countLabel}</span>
+        <span class="visually-hidden">(картка клініки в Google Maps, відкриється в новій вкладці)</span>
+      </a>
+      <div class="panel__scale">
+        <p class="panel__scale-text">Ціни від <strong class="tnum">{uah(lo)}</strong> до <strong class="tnum">{uah(hi)}&nbsp;грн</strong></p>
+        <span class="mini" aria-hidden="true">
+          {directions.map((d) => { const r = rangeOf(d); return <span class="mini__row"><span class="mini__bar" style={`--x:${pos(r.lo)}%; --w:${(pos(r.hi) - pos(r.lo)).toFixed(2)}%`} /></span>; })}
+        </span>
+      </div>
+      <a class="textlink panel__prices" href="#services">Ціни на лікування <Icon name="down" /></a>
+    </aside>
+  </div>
+
+  <figure class="hero__strip" data-rec="R-107,R-201,R-202,R-203">
+    <picture>
+      <source media="(max-width: 767px)" type="image/webp" srcset="/img/reception-narrow-560.webp 560w, /img/reception-narrow-840.webp 840w" sizes="100vw" width="840" height="420" />
+      <source type="image/webp" srcset="/img/reception-wide-720.webp 720w, /img/reception-wide-1100.webp 1100w, /img/reception-wide-1600.webp 1600w" sizes="100vw" width="1600" height="460" />
+      <img src="/img/reception-wide-1100.webp" width="1600" height="460" alt="Рецепція клініки: рейкова стеля з підсвіткою, стійка адміністратора і мохова стіна" fetchpriority="high" loading="eager" decoding="async" />
+    </picture>
+  </figure>
+</section>
+
+<style>
+  .hero { padding-top: 32px; }
+  .hero__grid { display: grid; gap: 28px; }
+  .hero__title {
+    font-size: var(--fs-h1); font-weight: 600; line-height: var(--lh-tight); letter-spacing: -0.02em;
+    max-width: 15ch;
+  }
+  .hero__where { display: block; color: var(--color-brand-dark); }
+  .hero__lede { margin-top: 20px; font-size: var(--fs-16); color: var(--color-muted); max-width: 34rem; }
+
+  .panel { display: grid; gap: 16px; align-content: start; }
+  .panel__status {
+    min-height: 1.55em; font-weight: 600; color: var(--color-muted);
+  }
+  .panel__status:global(.is-open) { color: var(--color-moss); }
+  .panel__hours { font-size: var(--fs-14); color: var(--color-muted); }
+  .panel__scale { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+  .panel__scale-text strong { font-weight: 600; }
+  .mini { display: grid; gap: 4px; }
+  .mini__row { position: relative; display: block; height: 3px; background: var(--color-line); }
+  .mini__bar { position: absolute; left: var(--x); width: max(var(--w), 4px); top: 0; bottom: 0; background: var(--color-brand); }
+  .panel__call { justify-content: flex-start; padding-inline: 20px; white-space: nowrap; text-align: left; }
+  .panel__call-text { display: grid; line-height: 1.25; }
+  .panel__call-num { font-weight: 400; font-size: var(--fs-14); }
+  .panel__addr { display: flex; gap: 12px; align-items: flex-start; }
+  .panel__addr :global(svg) { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--color-brand-dark); }
+  .panel__rating {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center;
+    min-height: var(--tap); padding-block: 4px; text-decoration: none; border-radius: var(--radius);
+  }
+  .panel__rating :global(.panel__star) { width: 20px; height: 20px; color: var(--color-brand-dark); fill: var(--color-brand); grid-row: span 2; }
+  .panel__rating strong { font-family: var(--font-display); font-size: var(--fs-20); font-weight: 600; }
+  .panel__rating-count { grid-column: 2; color: var(--color-brand-dark); font-size: var(--fs-14); text-decoration: underline; text-underline-offset: 3px; }
+  .panel__rating:hover .panel__rating-count { text-decoration-thickness: 2px; }
+  .panel__prices { justify-self: start; }
+
+  .hero__strip { margin: 32px 0 0; overflow: hidden; background: var(--color-band); }
+  .hero__strip img { width: 100%; height: clamp(150px, 16vw, 240px); object-fit: cover; object-position: 50% 55%; }
+
+  @media (min-width: 768px) {
+    .hero { padding-top: 56px; }
+    .hero__lede { font-size: var(--fs-20); }
+  }
+  @media (min-width: 1024px) {
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .hero__text { grid-column: 1 / span 8; }
+    .hero__title { max-width: none; }
+    .panel {
+      grid-column: 9 / span 4; padding: 24px; background: var(--color-surface);
+      border: 1px solid var(--color-line); border-radius: var(--radius);
+    }
+    .hero__strip { margin-top: 48px; }
+  }
+  @media (min-width: 1200px) {
+    .hero__text { grid-column: 1 / span 9; }
+    .panel { grid-column: 10 / span 3; }
+  }
+
+  /* Motion 1: the horizon opens from the centre. Starts at 30% so the photo paints at once (LCP). */
+  @keyframes horizon { from { clip-path: inset(0 30% 0 30%); } to { clip-path: inset(0 0 0 0); } }
+  :global(.js) .hero__strip img { animation: horizon 800ms var(--ease-out) both; }
+  @media (max-width: 767px) { :global(.js) .hero__strip img { animation-duration: 500ms; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .hero__strip img { animation: none; } }
+</style>

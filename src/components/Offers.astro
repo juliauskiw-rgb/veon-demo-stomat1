@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic } from "../data/clinic";
+// C-009: discounts and offers; terms are not published (I-006), so they are given by phone.
+---
+<section id="offers" class="section offers" aria-labelledby="offers-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="offers-title" class="section__title">Пільги і пропозиції</h2>
+    </div>
+
+    <div class="offers__grid">
+      <div class="offer offer--main">
+        <p class="offer__figure tnum">до&nbsp;−30%</p>
+        <p class="offer__who">військовослужбовцям ЗСУ та внутрішньо переміщеним особам</p>
+      </div>
+      <div class="offer">
+        <p class="offer__figure tnum">−10%</p>
+        <p class="offer__who">власникам IT Club Card</p>
+      </div>
+      <div class="offers__more">
+        <ul class="offers__list">
+          <li>Знижка до Дня народження</li>
+          <li>Спеціальна ціна на професійну гігієну</li>
+          <li>Співпраця зі страховими компаніями</li>
+        </ul>
+        <p class="offers__terms">Умови й терміни уточнюйте за телефоном.</p>
+        <div class="offers__actions">
+          <a class="btn btn--call" href={clinic.phoneHref}><Icon name="phone" />Зателефонувати</a>
+          <FutureLink>Умови акцій</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers__grid { display: grid; gap: 40px; }
+  .offer { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--color-line-strong); }
+  .offer__figure {
+    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-figure); line-height: 1; letter-spacing: -0.03em;
+    color: var(--color-moss); white-space: nowrap;
+  }
+  .offer--main .offer__figure { font-size: clamp(4rem, 2rem + 8vw, 8.5rem); }
+  .offer__who { font-size: var(--fs-20); max-width: 22rem; }
+  .offers__more { display: grid; gap: 16px; align-content: start; padding-top: 16px; border-top: 1px solid var(--color-line-strong); }
+  .offers__list { display: grid; gap: 8px; }
+  .offers__list li { padding-left: 20px; position: relative; font-size: var(--fs-16); }
+  .offers__list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--color-text); }
+  .offers__terms { color: var(--color-muted); }
+  .offers__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+  @media (max-width: 767px) { .offers__actions .btn { width: 100%; min-height: 56px; } }
+
+  @media (min-width: 768px) {
+    .offers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .offer--main { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .offers__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 56px; }
+    .offers__grid { align-items: baseline; padding-top: 16px; border-top: 1px solid var(--color-line-strong); }
+    .offer { border-top: 0; padding-top: 0; }
+    .offer--main { grid-column: 1 / span 7; }
+    .offer:not(.offer--main) { grid-column: 8 / span 5; }
+    .offers__more { align-self: start; }
+    .offers__more { grid-column: 1 / span 7; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+    .offers__terms, .offers__actions { grid-column: 2; }
+    .offers__list { grid-row: span 2; }
+  }
+</style>

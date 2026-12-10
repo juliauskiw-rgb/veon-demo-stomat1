@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Tech from "../components/Tech.astro";
+import Offers from "../components/Offers.astro";
+import Tourism from "../components/Tourism.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import StickyCall from "../components/StickyCall.astro";
+import { clinic, directions } from "../data/clinic";
+
+const title = "Стоматологія Львів, Щирецька, 36 — Стоматологічна клініка 1";
+const description = "Стоматологія для дорослих і дітей, Львів, вул. Щирецька, 36 (ТВК «Південний»). Відкритий прайс: гігієна 1 300 грн, імпланти від 15 200 грн. Запис за телефоном.";
+// Production address comes from the environment (preview and main domain differ only here).
+const envSite = import.meta.env.PUBLIC_SITE_URL as string | undefined;
+const site = envSite ?? "https://stomat1.com/";
+const ogImage = envSite ? `${envSite}img/reception-wide-1600.webp` : undefined;
+
+// Schema.org Dentist (LocalBusiness). No aggregateRating or review: there are no reviews on the page.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  legalName: clinic.legalName,
+  url: site,
+  telephone: "+380689794938",
+  email: clinic.email,
+  ...(ogImage ? { image: ogImage } : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Щирецька, 36, ТВК «Південний»",
+    addressLocality: "Львів",
+    postalCode: clinic.postal,
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+  ],
+  hasMap: clinic.map,
+  sameAs: [clinic.facebook, clinic.instagram],
+  priceRange: "450–51300 UAH",
+  currenciesAccepted: "UAH",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Напрями лікування",
+    itemListElement: directions.map((d) => ({
+      "@type": "OfferCatalog",
+      name: d.name,
+      itemListElement: d.items.map((i) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: i.name },
+        priceSpecification: i.max
+          ? { "@type": "PriceSpecification", minPrice: i.min, maxPrice: i.max, priceCurrency: "UAH" }
+          : { "@type": "PriceSpecification", ...(i.from ? { minPrice: i.min } : { price: i.min }), priceCurrency: "UAH" },
+      })),
+    })),
+  },
+};
+---
+<Base lang="uk" title={title} description={description} canonical={site} ogImage={ogImage}>
+  <script slot="head" type="application/ld+json" data-rec="R-104" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Tech />
+  <Offers />
+  <Tourism />
+  <Contacts />
+  <Footer slot="footer" />
+  <StickyCall slot="footer" />
+</Base>
+
+<script src="../scripts/open-status.ts"></script>

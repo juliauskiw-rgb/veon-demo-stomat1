@@ -1,0 +1,62 @@
+/* Hallmark · shape: price-led single page (header, hero, services ruler, tech band, offers, tourism, contacts, footer) · genre: modern-minimal · theme: custom · job: book · idea: "Ціну видно раніше, ніж ви наберете номер: реальні гривні прайсу стають головним зображенням сторінки, а дзвінок стоїть поруч із кожною ціною" · vibe: "open price list, cold tile, calm clinic"
+ * paper: #F4F6F5 · accent: #00B0AD · display: Geologica · body: IBM Plex Sans · hero: 9-column headline left, white booking panel right (open-now status, call button, address, Google rating), reception photo as a narrow edge-to-edge horizon below · surface: absolute · nav: logo left, five anchors, phone number and call button right; phone icon and full-screen menu on mobile · footer: light, legal name, contacts, hours, socials and future pages in four columns · imagery: client photos · signature: the price ruler, a log scale of hryvnias 450 to 51 300 with one row per treatment line
+ * axes: cold-tile/geologica/brand-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: photography (darkened client screenshots), brightened in one cold treatment and kept to narrow strips so the price ruler carries the page */
+/* Hallmark · waive 42 · nav and footer named above (nav:, footer:) · the booking job needs the phone and call button in the bar at all times (concept 8.6) */
+/* Hallmark · waive 7b · --color-surface and --color-on-brand-dark are #FFFFFF in the approved palette (concept 8.2: panel, tabs; white text on #00716D = 5.86) · the paper itself is tinted #F4F6F5, white is only the raised panel and hover text */
+/* Hallmark · waive 59 · sections sit 104px apart at 1440, the rhythm fixed in concept 8.4 (8 · 16 · 24 · 40 · 64 · 104) · density changes (light, dark band, white contacts) separate the blocks more than the gap */
+/* Hallmark · waive 23 · бірюзовий #00B0AD лише на кнопках «Зателефонувати» і смугах шкали цін · posture committed: колір бренду з логотипа веде до дзвінка, як вимагає концепція */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* palette, concept 8.2 */
+  --color-bg: #F4F6F5;
+  --color-surface: #FFFFFF;
+  --color-text: #0E1F1E;
+  --color-muted: #4A5856;
+  --color-brand: #00B0AD;
+  --color-brand-dark: #00716D;
+  --color-accent: #00716D; /* focus ring and links on light (base token name kept) */
+  --color-moss: #4F6F22;
+  --color-band: #0E2A28;
+  --color-on-band: #EAF2F1;
+  --color-brand-on-band: #5FD3CF;
+  --color-on-brand-dark: #FFFFFF;
+  --color-line: color-mix(in srgb, #0E1F1E 14%, transparent);
+  --color-line-strong: color-mix(in srgb, #0E1F1E 30%, transparent);
+  --color-line-on-band: color-mix(in srgb, #EAF2F1 22%, transparent);
+  --color-brand-soft: color-mix(in srgb, #00B0AD 12%, #FFFFFF);
+
+  /* type, concept 8.3 */
+  --font-display: "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Plex Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --fs-44: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --fs-h1: clamp(2.5rem, 6.2vw, 5.25rem);
+  --fs-figure: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+  --lh-tight: 1.06;
+  --lh-head: 1.15;
+  --lh-body: 1.55;
+
+  /* grid and rhythm, concept 8.4 */
+  --container: 1240px;
+  --gutter: 24px;
+  --space: 20px; /* page side padding: 20 / 40 / 64 */
+  --section-gap: 64px;
+  --header-h: 56px;
+  --radius: 6px;
+  --tap: 44px;
+
+  /* motion, concept 8.9 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+@media (min-width: 768px) {
+  :root { --space: 40px; --header-h: 72px; }
+}
+@media (min-width: 1200px) {
+  :root { --space: 64px; --section-gap: 104px; }
+}

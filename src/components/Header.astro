@@ -1,0 +1,146 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, hoursShort } from "../data/clinic";
+
+const nav = [
+  { href: "#services", label: "Напрями і ціни" },
+  { href: "#tech", label: "Обладнання" },
+  { href: "#offers", label: "Пільги" },
+  { href: "#tourism", label: "Медтуризм" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="header" id="header">
+  <div class="header__bar container">
+    <a class="header__logo" href="#top" aria-label={`${clinic.name}, на початок сторінки`}>
+      <picture>
+        <source srcset="/img/logo.webp" type="image/webp" />
+        <img src="/img/logo.png" alt="Stomat Klinika 1" width="268" height="68" decoding="async" />
+      </picture>
+    </a>
+
+    <nav class="menu" id="site-menu" aria-label="Розділи сторінки">
+      <ul class="menu__list">
+        {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="menu__contacts">
+        <a class="btn btn--call btn--block" href={clinic.phoneHref}><Icon name="phone" />Зателефонувати</a>
+        <a class="menu__line tnum" href={clinic.phoneHref}>{clinic.phone}</a>
+        <a class="menu__line" href={`mailto:${clinic.email}`}>{clinic.email}</a>
+        <p class="menu__hours">{hoursShort}</p>
+      </div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone tnum" href={clinic.phoneHref}>{clinic.phone}</a>
+      <a class="btn btn--call header__call" href={clinic.phoneHref}><Icon name="phone" />Зателефонувати</a>
+      <a class="header__icon header__tel" href={clinic.phoneHref} aria-label={`Зателефонувати ${clinic.phone}`}><Icon name="phone" /></a>
+      <button class="header__icon header__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Меню">
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("header");
+  const btn = header?.querySelector<HTMLButtonElement>(".header__burger");
+  const menu = document.getElementById("site-menu");
+  if (header && btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Закрити меню" : "Меню");
+      header.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    menu.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => set(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("is-open")) { set(false); btn.focus(); } });
+    matchMedia("(min-width: 1100px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .header__bar { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); }
+  .header__logo { display: inline-flex; align-items: center; min-height: var(--tap); flex: none; margin-right: auto; border-radius: var(--radius); }
+  .header__logo img { width: auto; height: 34px; }
+  .header__actions { display: flex; align-items: center; gap: 8px; }
+  .header__phone {
+    display: none; font-weight: 600; text-decoration: none; padding: 12px 8px; min-height: var(--tap); align-items: center;
+    border-radius: var(--radius);
+  }
+  .header__phone:hover { color: var(--color-brand-dark); }
+  .header__call { display: none; }
+  .header__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--radius);
+    background: transparent; color: var(--color-text); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .header__icon:hover { background: var(--color-line); }
+  .header__tel { background: var(--color-brand); }
+  .header__tel:hover { background: var(--color-brand-dark); color: var(--color-on-brand-dark); }
+  .header__burger { display: none; }
+  .header__burger :global(.i-close) { display: none; }
+  .header.is-open .header__burger :global(.i-open) { display: none; }
+  .header.is-open .header__burger :global(.i-close) { display: block; }
+
+  /* Menu: inline on wide screens, full-screen panel below 1100px */
+  .menu__list { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .menu__link {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    font-size: var(--fs-16); text-decoration: none; color: var(--color-text);
+    position: relative;
+  }
+  .menu__link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-brand);
+    transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
+  }
+  .menu__link:hover::after { transform: scaleX(1); }
+  .menu__contacts { display: none; }
+
+  @media (max-width: 1099px) {
+    .menu { order: 3; flex-basis: 100%; padding-bottom: 12px; }
+    :global(.js) .header__burger { display: inline-flex; }
+    :global(.js) .menu {
+      position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      padding: 24px var(--space) 32px; overflow-y: auto;
+      background: var(--color-bg);
+      visibility: hidden; opacity: 0; transform: translateY(-8px);
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+    }
+    :global(.js) .header.is-open .menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    :global(.js) .menu__list { flex-direction: column; gap: 0; }
+    :global(.js) .menu__link { font-family: var(--font-display); font-size: var(--fs-28); min-height: 56px; width: 100%; border-bottom: 1px solid var(--color-line); }
+    :global(.js) .menu__link::after { display: none; }
+    :global(.js) .menu__contacts { display: grid; gap: 4px; }
+    .menu__contacts .btn { margin-bottom: 12px; }
+    .menu__line { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration: none; }
+    .menu__hours { color: var(--color-muted); font-size: var(--fs-14); }
+    .header__bar { flex-wrap: wrap; }
+    :global(.js) .header__bar { flex-wrap: nowrap; }
+  }
+  :global(html.menu-open) { overflow: hidden; }
+
+  @media (min-width: 768px) {
+    .header__logo img { height: 40px; }
+    .header__tel { display: none; }
+    .header__call { display: inline-flex; }
+  }
+  @media (min-width: 1100px) {
+    .header__bar { gap: 32px; }
+    .menu { margin-inline: auto; }
+  }
+  @media (min-width: 1280px) {
+    .header__phone { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .menu { transform: none !important; }
+  }
+</style>

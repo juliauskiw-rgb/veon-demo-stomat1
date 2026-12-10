@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic } from "../data/clinic";
+// C-012: panoramic X-ray by e-mail, then an estimate and a treatment plan.
+const subject = encodeURIComponent("Панорамний знімок для кошторису");
+const steps = ["Надішліть панорамний знімок на e-mail", "Отримайте кошторис і план лікування", "Приїжджайте на лікування до Львова"];
+---
+<section id="tourism" class="section tourism" aria-labelledby="tourism-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="tourism-title" class="section__title">Для пацієнтів з інших міст і країн</h2>
+    </div>
+    <ol class="path">
+      {steps.map((s, i) => (
+        <li class="path__step">
+          <span class="path__text">{s}</span>
+          {i < steps.length - 1 && <span class="path__arrow" aria-hidden="true"><Icon name="right" /></span>}
+        </li>
+      ))}
+    </ol>
+    <div class="tourism__actions">
+      <a class="btn btn--call" href={`mailto:${clinic.email}?subject=${subject}`}><Icon name="mail" />Надіслати знімок</a>
+      <a class="tourism__mail" href={`mailto:${clinic.email}?subject=${subject}`}>{clinic.email}</a>
+      <FutureLink>Сторінка для медтуристів</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tourism { border-top: 1px solid var(--color-line); }
+  .path { display: grid; gap: 0; counter-reset: step; }
+  .path__step {
+    display: grid; gap: 8px; padding: 16px 0;
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-28); line-height: 1.2;
+  }
+  .path__arrow { display: inline-flex; color: var(--color-brand-dark); }
+  .path__arrow :global(svg) { width: 28px; height: 28px; transform: rotate(90deg); }
+  .tourism__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+  .tourism__mail { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; color: var(--color-brand-dark); text-underline-offset: 4px; }
+  @media (max-width: 767px) { .tourism__actions .btn { width: 100%; min-height: 56px; } }
+
+  @media (min-width: 1024px) {
+    .path { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); border-block: 1px solid var(--color-line-strong); }
+    .path__step { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 32px 0; font-size: clamp(1.5rem, 1rem + 1vw, 2rem); }
+    .path__arrow :global(svg) { width: 36px; height: 36px; transform: none; }
+  }
+</style>
