@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { clinic, hours } from "../data/clinic";
 const fmt = (t: string) => t.replace(/^0/, "");
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 ---
 <section id="contacts" class="section contacts" aria-labelledby="contacts-title">
   <div class="container contacts__grid">
@@ -50,8 +51,8 @@ const fmt = (t: string) => t.replace(/^0/, "");
 
     <figure class="contacts__photo" data-rec="R-107,R-203">
       <picture>
-        <source type="image/webp" srcset="/img/team-640.webp 640w, /img/team-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 100vw" />
-        <img src="/img/team-1000.webp" width="1000" height="650" alt="Команда клініки у коридорі: асистентки та лікарі у формі з логотипом" loading="lazy" decoding="async" />
+        <source type="image/webp" srcset={`${B}/img/team-640.webp 640w, ${B}/img/team-1000.webp 1000w`} sizes="(min-width: 1024px) 40vw, 100vw" />
+        <img src={`${B}/img/team-1000.webp`} width="1000" height="650" alt="Команда клініки у коридорі: асистентки та лікарі у формі з логотипом" loading="lazy" decoding="async" />
       </picture>
       <figcaption>Команда клініки</figcaption>
     </figure>

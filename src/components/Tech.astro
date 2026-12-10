@@ -8,13 +8,14 @@ const items = [
   { name: "Air Flow", text: "Апарат для професійного чищення зубів." },
   { name: "Імпланти", text: "Три системи на вибір: Helix Bauer's 15 200 грн, AnyRidge 28 200 грн, Straumann 51 300 грн." },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 ---
 <section id="tech" class="section tech" aria-labelledby="tech-title">
   <div class="container tech__grid">
     <figure class="tech__photo" data-rec="R-107,R-203">
       <picture>
-        <source type="image/webp" srcset="/img/microscope-560.webp 560w, /img/microscope-800.webp 800w" sizes="(min-width: 1024px) 40vw, 100vw" />
-        <img src="/img/microscope-800.webp" width="800" height="572" alt="Лікар працює з мікроскопом у кабінеті клініки" loading="lazy" decoding="async" />
+        <source type="image/webp" srcset={`${B}/img/microscope-560.webp 560w, ${B}/img/microscope-800.webp 800w`} sizes="(min-width: 1024px) 40vw, 100vw" />
+        <img src={`${B}/img/microscope-800.webp`} width="800" height="572" alt="Лікар працює з мікроскопом у кабінеті клініки" loading="lazy" decoding="async" />
       </picture>
       <figcaption>Кабінет клініки, лікування під мікроскопом</figcaption>
     </figure>

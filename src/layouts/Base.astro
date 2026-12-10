@@ -6,6 +6,7 @@ import geologicaCyr from "../../node_modules/@fontsource-variable/geologica/file
 
 interface Props { lang: string; title: string; description: string; canonical?: string; ogImage?: string; }
 const { lang, title, description, canonical, ogImage } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -22,7 +23,7 @@ const { lang, title, description, canonical, ogImage } = Astro.props;
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href={`${B}/img/icon-192.png`} type="image/png" sizes="192x192" />
     <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin data-rec="R-207" />
     <slot name="head" />
     <style is:global>html, body { overflow-x: clip; }</style>

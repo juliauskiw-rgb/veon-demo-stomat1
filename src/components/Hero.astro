@@ -4,6 +4,7 @@ import { clinic, hoursShort, directions, pos, uah, rangeOf } from "../data/clini
 const all = [...new Set(directions.flatMap((d) => d.items.flatMap((i) => (i.max ? [i.min, i.max] : [i.min]))))].sort((a, b) => a - b);
 const lo = all[0];
 const hi = all[all.length - 1];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 ---
 <section id="hero" class="hero" aria-labelledby="hero-title" data-rec="R-204,M-R002">
   <div class="container hero__grid">
@@ -43,9 +44,9 @@ const hi = all[all.length - 1];
 
   <figure class="hero__strip" data-rec="R-107,R-201,R-202,R-203">
     <picture>
-      <source media="(max-width: 767px)" type="image/webp" srcset="/img/reception-narrow-560.webp 560w, /img/reception-narrow-840.webp 840w" sizes="100vw" width="840" height="420" />
-      <source type="image/webp" srcset="/img/reception-wide-720.webp 720w, /img/reception-wide-1100.webp 1100w, /img/reception-wide-1600.webp 1600w" sizes="100vw" width="1600" height="460" />
-      <img src="/img/reception-wide-1100.webp" width="1600" height="460" alt="Рецепція клініки: рейкова стеля з підсвіткою, стійка адміністратора і мохова стіна" fetchpriority="high" loading="eager" decoding="async" />
+      <source media="(max-width: 767px)" type="image/webp" srcset={`${B}/img/reception-narrow-560.webp 560w, ${B}/img/reception-narrow-840.webp 840w`} sizes="100vw" width="840" height="420" />
+      <source type="image/webp" srcset={`${B}/img/reception-wide-720.webp 720w, ${B}/img/reception-wide-1100.webp 1100w, ${B}/img/reception-wide-1600.webp 1600w`} sizes="100vw" width="1600" height="460" />
+      <img src={`${B}/img/reception-wide-1100.webp`} width="1600" height="460" alt="Рецепція клініки: рейкова стеля з підсвіткою, стійка адміністратора і мохова стіна" fetchpriority="high" loading="eager" decoding="async" />
     </picture>
   </figure>
 </section>

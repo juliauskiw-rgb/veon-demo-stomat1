@@ -9,13 +9,14 @@ const nav = [
   { href: "#tourism", label: "Медтуризм" },
   { href: "#contacts", label: "Контакти" },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 ---
 <header class="header" id="header">
   <div class="header__bar container">
     <a class="header__logo" href="#top" aria-label={`${clinic.name}, на початок сторінки`}>
       <picture>
-        <source srcset="/img/logo.webp" type="image/webp" />
-        <img src="/img/logo.png" alt="Stomat Klinika 1" width="268" height="68" decoding="async" />
+        <source srcset={`${B}/img/logo.webp`} type="image/webp" />
+        <img src={`${B}/img/logo.png`} alt="Stomat Klinika 1" width="268" height="68" decoding="async" />
       </picture>
     </a>
 
